@@ -88,5 +88,4 @@ python app.py
 - REST API
 
 ## Author
-
-Anjana Sudheesh
+Gautham G
