@@ -1,0 +1,37 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm py-3">
+  <div class="container">
+    
+   
+    <a class="navbar-brand fw-bold fs-4 d-flex align-items-center" href="/home">
+      <i class="bi bi-people-fill me-2 text-success"></i>EMS
+    </a>
+    
+    
+    <button class="navbar-toggler border-0 shadow-none" type="button" 
+            data-bs-toggle="collapse" 
+            data-bs-target="#emsNavbar" 
+            aria-controls="emsNavbar" 
+            aria-expanded="false" 
+            aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    
+    
+    <div class="collapse navbar-collapse" id="emsNavbar">
+      
+      <div class="navbar-nav ms-auto gap-2 mt-2 mt-lg-0">
+        
+        <a class="nav-link px-3 {% if request.path == '/home' %}active fw-semibold text-white{% endif %}" 
+           href="/home">Home</a>
+           
+        <a class="nav-link px-3 {% if request.path == '/employee/list' or request.path == '/employee/add' %}active fw-semibold text-white{% endif %}" 
+           href="/employee/list">Employees</a>
+           
+        <a class="nav-link px-3 {% if request.path == '/department/list' %}active fw-semibold text-white{% endif %}" 
+           href="/department/list">Departments</a>
+           
+      </div>
+    </div>
+
+  </div>
+</nav>

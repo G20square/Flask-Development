@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-md-8 col-lg-6">
+
+        <div class="card shadow-sm border-0">
+
+            
+            <div class="card-header bg-dark text-white p-4 d-flex align-items-center justify-content-between">
+
+                <div class="d-flex align-items-center">
+
+                    <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center fs-3 fw-bold me-3"
+                         style="width: 60px; height: 60px;">
+
+                        {{ employee.name[0] | upper }}
+
+                    </div>
+
+                    <div>
+
+                        <h4 class="mb-0 fw-semibold">
+                            {{ employee.name }}
+                        </h4>
+
+                        <span class="badge bg-secondary">
+                            ID: #{{ employee.id }}
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <span class="badge bg-success px-3 py-2">
+                    {{ employee.department }}
+                </span>
+
+            </div>
+
+           
+            <div class="card-body p-4">
+
+                <div class="row g-3">
+
+                    
+                    <div class="col-12 border-bottom pb-3">
+
+                        <small class="text-muted fw-bold">
+                            Email Address
+                        </small>
+
+                        <div>
+
+                            <i class="bi bi-envelope me-2"></i>
+
+                            {{ employee.email }}
+
+                        </div>
+
+                    </div>
+
+                    
+                    <div class="col-md-6 border-bottom pb-3">
+
+                        <small class="text-muted fw-bold">
+                            Department
+                        </small>
+
+                        <div>
+
+                            <i class="bi bi-building me-2"></i>
+
+                            {{ employee.department }}
+
+                        </div>
+
+                    </div>
+
+                    <!-- Salary -->
+                    <div class="col-md-6 border-bottom pb-3">
+
+                        <small class="text-muted fw-bold">
+                            Salary
+                        </small>
+
+                        <div>
+
+                            <i class="bi bi-currency-dollar text-success me-2"></i>
+
+                            ${{ "{:,.2f}".format(employee.salary) }}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            
+            <div class="card-footer bg-light d-flex justify-content-between">
+
+                <a href="{{ url_for('employee.employee_list') }}"
+                   class="btn btn-secondary">
+
+                    <i class="bi bi-arrow-left"></i>
+
+                    Back
+
+                </a>
+
+                <a href="{{ url_for('employee.employeeUpdate', id=employee.id) }}"
+                   class="btn btn-primary">
+
+                    <i class="bi bi-pencil-square"></i>
+
+                    Edit Employee
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
